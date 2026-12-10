@@ -1,0 +1,969 @@
+<!DOCTYPE html><html lang="el" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11703B">
+  <title>Δαδιά 2027–2036: Σχέδιο Δράσης One Health</title>
+  <meta name="claude:search" content="A bilingual Greek and English website presenting a ten-year action plan for the recovery of Dadia National Park after the 2023 Evros wildfire. Visitors read about the fire damage, the One Health approach, open expandable cards for each group of actions, see the timeline and watch an embedded video. Forest green header, photo hero, contour-line background.">
+  <link rel="icon" type="image/svg+xml" href="img/logo_mark.svg">
+  <meta name="description" content="Δεκαετές σχέδιο δράσης One Health (2027 έως 2036) για την αναγέννηση του Εθνικού Πάρκου Δαδιάς μετά τη μεγαπυρκαγιά του 2023.">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;icon_names=add,close,eco,menu,replay&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar (EEPF-inspired) -->
+  <header class="sticky top-0 z-40 bg-brand-forest text-light-on-primary border-b border-light-primary">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-sm lg:py-gutter-md flex flex-nowrap items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] gap-gutter-sm sm:gap-gutter-md">
+      <a href="#top" class="flex items-center gap-gutter-sm sm:gap-gutter-md text-light-on-primary hover:opacity-90 transition-opacity duration-state-change ease-state-change min-w-0 flex-1 lg:flex-none lg:justify-self-start">
+        <span class="inline-flex items-center justify-center shrink-0 pr-gutter-sm sm:pr-gutter-md border-r border-light-on-primary/40">
+          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-light-surface-container-lowest flex items-center justify-center p-1 shrink-0">
+            <img src="img/logo_mark.svg" alt="Λογότυπο Δαδιά One Health" class="w-full h-full object-contain">
+          </span>
+        </span>
+        <div class="flex flex-col min-w-0">
+          <span class="font-headline text-label-lg sm:text-title-md font-bold leading-tight" data-i18n="brand_title">Σχέδιο Δράσης μετά τη μεγαπυρκαγιά</span>
+        </div>
+      </a>
+
+      <nav aria-label="Κύρια πλοήγηση" class="hidden lg:flex items-center justify-center gap-gutter-md lg:justify-self-center">
+        <a href="#wildfire" class="font-label text-label-sm uppercase tracking-wider text-light-on-primary hover:text-light-on-primary-container transition-colors duration-state-change ease-state-change whitespace-nowrap" data-i18n="nav_fire">Η Πυρκαγιά</a>
+        <a href="#one-health" class="font-label text-label-sm uppercase tracking-wider text-light-on-primary hover:text-light-on-primary-container transition-colors duration-state-change ease-state-change whitespace-nowrap" data-i18n="nav_oh">One Health</a>
+        <a href="#solutions" class="font-label text-label-sm uppercase tracking-wider text-light-on-primary hover:text-light-on-primary-container transition-colors duration-state-change ease-state-change whitespace-nowrap" data-i18n="nav_solutions">Δράσεις</a>
+        <a href="#video" class="font-label text-label-sm uppercase tracking-wider text-light-on-primary hover:text-light-on-primary-container transition-colors duration-state-change ease-state-change whitespace-nowrap" data-i18n="nav_video">Βίντεο</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-xs sm:gap-gutter-md shrink-0 lg:justify-self-end">
+        <button id="menu-btn" type="button" onclick="toggleMenu()" aria-expanded="false" aria-controls="mobile-nav" aria-label="Μενού" class="lg:hidden order-last inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-full hover:bg-light-primary transition-colors duration-state-change">
+          <span id="menu-icon" class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+        <!-- Bilingual Pipe Toggle (ΕΛΛΗΝΙΚΑ | ENGLISH) -->
+        <div class="inline-flex items-center text-light-on-primary font-label text-label-lg lg:text-label-sm lg:gap-gutter-xs" role="group" aria-label="Επιλογή γλώσσας">
+          <button id="lang-el" type="button" onclick="setLanguage(&#39;el&#39;)" class="inline-flex items-center min-h-11 px-2.5 lg:min-h-0 lg:px-0 font-bold underline underline-offset-4 text-light-on-primary transition-opacity duration-state-change ease-state-change" aria-pressed="true" aria-label="Ελληνικά"><span class="lg:hidden">ΕΛ</span><span class="hidden lg:inline">ΕΛΛΗΝΙΚΑ</span></button>
+          <span class="opacity-60" aria-hidden="true">|</span>
+          <button id="lang-en" type="button" onclick="setLanguage(&#39;en&#39;)" class="inline-flex items-center min-h-11 px-2.5 lg:min-h-0 lg:px-0 opacity-80 hover:opacity-100 text-light-on-primary transition-opacity duration-state-change ease-state-change" aria-pressed="false" aria-label="English"><span class="lg:hidden">EN</span><span class="hidden lg:inline">ENGLISH</span></button>
+        </div>
+      </div>
+    </div>
+    <nav id="mobile-nav" aria-label="Κύρια πλοήγηση" class="hidden lg:hidden border-t border-light-on-primary/20">
+      <div class="max-w-7xl mx-auto px-gutter-md py-gutter-sm flex flex-col">
+        <a href="#wildfire" onclick="toggleMenu(false)" class="py-3 font-label text-label-lg uppercase tracking-wider text-light-on-primary" data-i18n="nav_fire">Η Πυρκαγιά</a>
+        <a href="#one-health" onclick="toggleMenu(false)" class="py-3 font-label text-label-lg uppercase tracking-wider text-light-on-primary" data-i18n="nav_oh">One Health</a>
+        <a href="#solutions" onclick="toggleMenu(false)" class="py-3 font-label text-label-lg uppercase tracking-wider text-light-on-primary" data-i18n="nav_solutions">Δράσεις</a>
+        <a href="#video" onclick="toggleMenu(false)" class="py-3 font-label text-label-lg uppercase tracking-wider text-light-on-primary" data-i18n="nav_video">Βίντεο</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- Hero Section (EEPF-inspired Full-Bleed Centered Wildlife Hero) -->
+    <section class="relative overflow-hidden bg-light-inverse-surface text-light-inverse-on-surface min-h-[520px] md:h-[660px] flex items-center">
+      <img src="img/hero-fire.jpg" fetchpriority="high" srcset="img/hero-fire-800.jpg 800w, img/hero-fire.jpg 1600w" sizes="100vw" alt="Νυχτερινή πυρκαγιά στα πευκοδάση της Δαδιάς" class="absolute inset-0 w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-light-inverse-surface/35" aria-hidden="true"></div>
+      <div class="relative z-10 w-full">
+        <div class="max-w-4xl mx-auto px-gutter-md md:px-page-margin py-section md:py-28 flex flex-col items-center text-center gap-gutter-lg">
+          
+
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg font-bold text-light-on-primary text-balance" data-i18n="hero_title">
+            Μετά τη μεγαπυρκαγιά του 2023: Πώς αναγεννάται η Δαδιά
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-primary/95 text-pretty max-w-2xl" data-i18n="hero_desc">
+            Η μεγαλύτερη δασική πυρκαγιά στην ιστορία της Ευρωπαϊκής Ένωσης έκαψε το 58% του πάρκου. Με ένα δεκαετές σχέδιο δράσης (2027–2036) βασισμένο στην προσέγγιση One Health, προστατεύουμε τα σπάνια αρπακτικά, τα ερπετά και τις τοπικές κοινότητες του Έβρου.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-sm">
+            <!-- COMPONENT: button-with-icon -->
+            <a href="#solutions" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-11 px-gutter-xl py-gutter-sm rounded-full bg-brand-forest text-light-on-primary font-label text-label-lg hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">eco</span>
+              <span data-design-text-token="label-lg" data-i18n="hero_cta_primary">Δείτε τις Δράσεις</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="#wildfire" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm min-h-11 px-gutter-xl py-gutter-sm rounded-full border border-light-on-primary text-light-on-primary bg-light-inverse-surface/35 font-label text-label-lg hover:bg-light-inverse-surface/65 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-on-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" data-i18n="hero_cta_secondary">Τι χάθηκε το 2023</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Impact Metrics Bar -->
+    <section aria-label="Βασικά μεγέθη καταστροφής" class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg md:gap-0 md:divide-x md:divide-light-outline-variant">
+          <div class="flex flex-col items-center text-center gap-gutter-xs md:px-gutter-lg">
+            <span class="font-display text-display-md-mobile md:text-display-md text-light-secondary tabular-nums">94.250 <span class="text-title-md font-body" data-i18n="unit_ha">εκτ.</span></span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-i18n="stat_1">Καμένη έκταση σε 16 ημέρες, η μεγαλύτερη πυρκαγιά στην Ε.Ε.</span>
+          </div>
+          <div class="flex flex-col items-center text-center gap-gutter-xs md:px-gutter-lg">
+            <span class="font-display text-display-md-mobile md:text-display-md text-light-secondary tabular-nums">58%</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-i18n="stat_2">Του Εθνικού Πάρκου Δαδιάς επλήγη από τη φωτιά</span>
+          </div>
+          <div class="flex flex-col items-center text-center gap-gutter-xs md:px-gutter-lg">
+            <span class="font-display text-display-md-mobile md:text-display-md text-light-error tabular-nums">20</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-i18n="stat_3">Ανθρώπινες απώλειες και εκτεταμένες ζημιές σε κτηνοτρόφους</span>
+          </div>
+          <div class="flex flex-col items-center text-center gap-gutter-xs md:px-gutter-lg">
+            <span class="font-display text-display-md-mobile md:text-display-md text-light-primary tabular-nums">36 / 39</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-i18n="stat_4">Ευρωπαϊκά είδη ημερόβιων αρπακτικών εξαρτώνται από το πάρκο</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated dot map: how the fire spread -->
+    <section id="spread" aria-labelledby="bm-title" class="scroll-mt-20 bg-dark-background text-dark-on-surface py-section">
+      <style>
+        #burnmap{position:relative;width:100%}
+        #burnmap canvas{display:block;width:100%}
+        .bm-labels{position:absolute;inset:0;pointer-events:none}
+        .bm-town{position:absolute;transform:translate(-4px,-50%);padding-left:12px;font:500 12px/1.2 Commissioner,sans-serif;color:#eef2ea;white-space:nowrap;text-shadow:0 1px 3px #000,0 0 6px #000}
+        .bm-town::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#eef2ea;box-shadow:0 0 0 2px rgba(16,21,16,.8)}
+        .bm-scalebox{position:absolute;right:3%;bottom:4%;min-width:0;font:500 11px/1 Commissioner,sans-serif;color:#dfe4dc;text-align:right}
+        .bm-scale{height:6px;border:1.5px solid #dfe4dc;border-top:0;margin-top:4px;width:100%}
+        .bm-sw{width:12px;height:12px;border-radius:50%;flex:none}
+        @media (max-width:640px){.bm-town{font-size:11px;padding-left:9px}.bm-town::before{width:5px;height:5px;margin-top:-2.5px}}
+      </style>
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-x-gutter-xl gap-y-gutter-lg">
+        <div class="lg:col-span-4 lg:row-start-1 lg:self-end flex flex-col gap-gutter-sm">
+            <h2 id="bm-title" class="font-headline text-display-md-mobile md:text-display-md text-dark-on-surface text-balance" data-i18n="bm_title">16 μέρες φωτιάς</h2>
+            <p class="font-body text-body-lg text-dark-on-surface-variant text-pretty" data-i18n="bm_desc">Κάθε κουκκίδα είναι περίπου 21 εκτάρια γης. Δείτε πώς η φωτιά απλώθηκε από τα χωριά βόρεια της Αλεξανδρούπολης μέχρι το δάσος της Δαδιάς.</p>
+        </div>
+
+        <figure class="lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:row-span-2 lg:self-center flex flex-col gap-gutter-sm">
+          <div id="burnmap" class="rounded-lg overflow-hidden border border-dark-outline-variant bg-dark-surface-container-lowest">
+            <canvas role="img" aria-label="Χάρτης με κουκκίδες της καμένης έκτασης στον Έβρο το 2023, χρωματισμένες ανάλογα με τη σοβαρότητα καύσης" data-i18n-aria="bm_aria"></canvas>
+            <div class="bm-labels" aria-hidden="true"></div>
+            <div class="bm-scalebox" aria-hidden="true">10 km<div class="bm-scale"></div></div>
+          </div>
+          <figcaption class="font-label text-label-sm text-dark-on-surface-variant text-pretty" data-i18n="bm_note">Η σοβαρότητα καύσης κάθε κουκκίδας προέρχεται από δορυφορικό χάρτη της πυρκαγιάς. Η σειρά με την οποία ανάβουν οι κουκκίδες είναι ενδεικτική και δεν δείχνει την ακριβή πορεία της φωτιάς.</figcaption>
+        </figure>
+
+        <div class="lg:col-span-4 lg:row-start-2 lg:self-start flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-2 gap-gutter-md" aria-live="off">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-on-surface-variant" data-i18n="bm_day">Ημέρα</span>
+              <span class="font-display text-display-md tabular-nums text-dark-on-surface"><span id="bm-day">1</span><span class="text-title-lg text-dark-outline"> / 16</span></span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-dark-on-surface-variant" data-i18n="bm_area">Καμένη έκταση</span>
+              <span class="font-display text-display-md tabular-nums text-dark-secondary"><span id="bm-ha">0</span><span class="ml-1 text-title-lg text-dark-outline" data-i18n="unit_ha">εκτ.</span></span>
+            </div>
+            <div class="col-span-2 h-1 bg-dark-surface-container-highest rounded-full overflow-hidden" aria-hidden="true">
+              <div id="bm-bar" class="h-full bg-dark-secondary" style="width:0"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-dark-on-surface-variant" data-i18n="bm_legend">Σοβαρότητα καύσης</span>
+            <ul class="grid grid-cols-2 gap-x-gutter-md gap-y-gutter-sm font-body text-body-md text-dark-on-surface">
+              <li class="flex items-center gap-gutter-sm"><span class="bm-sw" style="background:#ffd23f"></span><span data-i18n="bm_low">Χαμηλή</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="bm-sw" style="background:#ff9a1f"></span><span data-i18n="bm_modlow">Μέτρια προς χαμηλή</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="bm-sw" style="background:#f2382a"></span><span data-i18n="bm_modhigh">Μέτρια προς υψηλή</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="bm-sw" style="background:#b844e0"></span><span data-i18n="bm_high">Υψηλή</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="bm-sw" style="background:#2b4531"></span><span data-i18n="bm_forest">Δάσος που δεν κάηκε</span></li>
+              <li class="flex items-center gap-gutter-sm"><span class="w-4 border-t-2 border-dashed border-dark-on-surface flex-none"></span><span data-i18n="bm_park">Όρια Εθνικού Πάρκου</span></li>
+            </ul>
+          </div>
+
+          <button id="bm-replay" type="button" class="self-start inline-flex items-center min-h-11 gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full border border-dark-outline text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">replay</span>
+            <span data-i18n="bm_replay">Ξανά από την αρχή</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Wildfire Destruction & 4 Prioritized Pressures -->
+    <section id="wildfire" class="scroll-mt-24 relative overflow-hidden py-section bg-light-surface">
+      <div aria-hidden="true" class="contour-bg pointer-events-none absolute inset-0 opacity-20 mix-blend-multiply"></div>
+      <div class="relative z-10 max-w-6xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-12 md:gap-16">
+
+        <!-- Row 1: Picture Left, Text Right (primary-container) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6">
+            <figure class="w-full flex flex-col rounded overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+              <img loading="lazy" decoding="async" src="img/fire-front.jpg" srcset="img/fire-front-800.jpg 800w, img/fire-front.jpg 1200w" sizes="(min-width: 1024px) 560px, 100vw" alt="Ενεργό μέτωπο της μεγαπυρκαγιάς του Αυγούστου 2023 στον Έβρο" class="w-full aspect-[4/3] object-cover">
+              <figcaption class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant border-t border-light-outline-variant" data-i18n="sec1_caption">
+                Το μέτωπο της μεγαπυρκαγιάς του Αυγούστου 2023 καθώς εξαπλωνόταν στα πευκοδάση του Έβρου.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="w-full bg-light-primary-container text-light-on-primary p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-md md:text-headline-lg font-bold text-light-on-primary text-balance" data-i18n="sec1_title">
+                Ένα παγκόσμιο καταφύγιο αρπακτικών σε κρίσιμη καμπή
+              </h2>
+              <p class="font-body text-body-lg md:text-headline-md font-normal text-light-on-primary text-pretty" data-i18n="sec1_p1">
+                Η Δαδιά φιλοξενεί τη μεγαλύτερη αποικία μαυρόγυπα στα Βαλκάνια (WWF Ελλάς, 2024) και 29 είδη ερπετών που αποτελούν τη βάση της τροφικής αλυσίδας (ΟΦΥΠΕΚΑ). Μετά τη μεγαπυρκαγιά του 2023, τέσσερις αλληλένδετες πιέσεις απειλούν την ανάκαμψη.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Text Left (secondary), Picture Right (Καμένο Δάσος) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 order-2 lg:order-1">
+            <div class="w-full bg-light-secondary text-light-on-secondary p-gutter-lg flex flex-col gap-gutter-md">
+              <p class="font-body text-body-lg md:text-headline-md font-normal text-light-on-secondary text-pretty" data-i18n-html="p13_combined">
+                <strong class="font-bold text-light-on-secondary">Η απώλεια των ερπετών</strong> και <strong class="font-bold text-light-on-secondary">η απώλεια παλιών δασών, όπου φωλιάζουν οι γύπες</strong> συνδέονται άμεσα: μετά την καταστροφική φωτιά, μόνο το 30% των ειδών των ερπετών της περιοχής καταμετρήθηκε και οι χελώνες μειώθηκαν κατά 90% (Sagonas et al., 2026), ενώ οι μαυρόγυπες έχασαν ώριμα, παλιά πεύκα, καθιστώντας την προστασία των άκαυτων θυλάκων και τις τεχνητές φωλιές ζήτημα επιβίωσης της αποικίας.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 order-1 lg:order-2">
+            <figure class="w-full flex flex-col rounded overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+              <img loading="lazy" decoding="async" src="img/burned-forest.jpg" srcset="img/burned-forest-800.jpg 800w, img/burned-forest.jpg 1600w" sizes="(min-width: 1024px) 560px, 100vw" alt="Καμένο πευκοδάσος με όρθιους απανθρακωμένους κορμούς στη Δαδιά" class="w-full aspect-[4/3] object-cover">
+              <figcaption class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant border-t border-light-outline-variant" data-i18n="sec1_forest_caption">
+                Καμένο δάσος: τα παλιά πεύκα φωλεοποίησης και τα καταφύγια των ερπετών χάθηκαν στις ζώνες υψηλής έντασης.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Row 3: Picture Left (Goat Rescue), Text Right (primary-container) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6">
+            <figure class="w-full flex flex-col rounded overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+              <img loading="lazy" decoding="async" src="img/animal-rescue.jpg" alt="Διάσωση ζώου μέσα στον καπνό της πυρκαγιάς" class="w-full aspect-[4/3] object-cover object-top">
+              <figcaption class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant border-t border-light-outline-variant" data-i18n="sec1_goat_caption">
+                Επιχειρήσεις διάσωσης ζώων μέσα στον πυκνό καπνό, με κτηνοτρόφους και κατοίκους στην πρώτη γραμμή.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="w-full bg-light-primary-container text-light-on-primary p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg font-bold text-light-on-primary text-balance" data-i18n="p4_title">
+                Οι απώλειες των κτηνοτρόφων και οι επιπτώσεις στην υγεία
+              </h3>
+              <p data-design-text-token="headline-md" class="font-body text-body-lg md:text-headline-md font-normal text-light-on-primary text-pretty" data-i18n="p4_desc">
+                Κατεστραμμένοι στάβλοι, απώλεια εισοδήματος και επικίνδυνος καπνός μικροσωματιδίων απειλούν άμεσα τους κατοίκους των γύρω χωριών.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 4: Text Left (secondary), Picture Right (Aerial Burned Ridges) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 order-2 lg:order-1">
+            <div class="w-full bg-light-secondary text-light-on-secondary p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 data-design-text-token="headline-lg" class="font-headline text-headline-md md:text-headline-lg font-bold text-light-on-secondary text-balance" data-i18n="p2_title">
+                Ο κίνδυνος να ξανακαεί η περιοχή
+              </h3>
+              <p data-design-text-token="headline-md" class="font-body text-body-lg md:text-headline-md font-normal text-light-on-secondary text-pretty" data-i18n="p2_desc">
+                Παρότι το δάσος αναγεννάται, ο ρυθμός αναγέννησης είναι σημαντικά χαμηλότερος σε σημεία όπου η ένταση της φωτιάς ήταν μεγαλύτερη (ΕΠΒΘ, 2025).
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 order-1 lg:order-2">
+            <figure class="w-full flex flex-col rounded overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+              <img loading="lazy" decoding="async" src="img/aerial-burned.jpg" srcset="img/aerial-burned-800.jpg 800w, img/aerial-burned.jpg 1280w" sizes="(min-width: 1024px) 560px, 100vw" alt="Αεροφωτογραφία των καμένων λόφων της Δαδιάς μετά την πυρκαγιά" class="w-full aspect-[4/3] object-cover">
+              <figcaption class="px-gutter-md py-gutter-sm font-label text-label-sm text-light-on-surface-variant border-t border-light-outline-variant" data-i18n="sec1_aerial_caption">
+                Αεροφωτογραφία των καμένων εκτάσεων: όπου η ένταση ήταν υψηλή, η φυσική αναγέννηση επιβραδύνεται (ΕΠΒΘ, 2025).
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 2: One Health — Variant 2 (Editorial Split + Stacked Evidence Rows) -->
+    <section id="one-health" class="scroll-mt-20 relative overflow-hidden py-section bg-light-surface-container-low border-y border-light-outline-variant">
+      <!-- Minimalist Monochrome Green Pine Forest with Lake Reflection (inspired by reference) -->
+      <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="oh-sky-mist" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F6FBF3"></stop>
+            <stop offset="100%" stop-color="#DCEAD9"></stop>
+          </linearGradient>
+          <linearGradient id="oh-shore-mist" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E5631" stop-opacity="0"></stop>
+            <stop offset="75%" stop-color="#3E7C4E" stop-opacity="0.35"></stop>
+            <stop offset="100%" stop-color="#D6E6D4" stop-opacity="0.88"></stop>
+          </linearGradient>
+          <linearGradient id="oh-water-fade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4A8657" stop-opacity="0.52"></stop>
+            <stop offset="45%" stop-color="#9BBFA0" stop-opacity="0.35"></stop>
+            <stop offset="100%" stop-color="#EDF4EB" stop-opacity="0.95"></stop>
+          </linearGradient>
+          <clipPath id="oh-water-clip">
+            <rect x="0" y="410" width="1440" height="190"></rect>
+          </clipPath>
+          <g id="oh-trees-mid">
+            <path d="M0 410V265L16 242L8 242L24 214L15 214L32 182L49 214L40 214L56 242L48 242L64 265L78 238L70 238L86 208L78 208L94 176L110 208L102 208L118 238L110 238L126 262L142 232L134 232L150 198L142 198L158 164L174 198L166 198L182 232L174 232L190 264L206 236L198 236L214 205L206 205L222 172L238 205L230 205L246 236L238 236L254 268L272 230L262 230L280 195L270 195L288 158L306 195L296 195L314 230L304 230L322 262L338 235L330 235L346 204L338 204L354 172L370 204L362 204L378 235L370 235L388 266L406 232L396 232L414 198L404 198L422 162L440 198L430 198L448 232L438 232L456 264L474 236L466 236L482 206L474 206L490 174L506 206L498 206L514 236L506 236L524 266L542 228L532 228L550 192L540 192L558 154L576 192L566 192L584 228L574 228L592 262L610 234L602 234L618 202L610 202L626 170L642 202L634 202L650 234L642 234L660 265L678 230L668 230L686 196L676 196L694 160L712 196L702 196L720 230L710 230L728 264L746 235L738 235L754 204L746 204L762 172L778 204L770 204L786 235L778 235L796 266L814 228L804 228L822 192L812 192L830 154L848 192L838 192L856 228L846 228L864 262L882 234L874 234L890 202L882 202L898 170L914 202L906 202L922 234L914 234L932 265L950 230L940 230L958 196L948 196L966 160L984 196L974 196L992 230L982 230L1000 264L1018 235L1010 235L1026 204L1018 204L1034 172L1050 204L1042 204L1058 235L1050 235L1068 266L1086 228L1076 228L1094 192L1084 192L1102 154L1120 192L1110 192L1128 228L1118 228L1136 262L1154 234L1146 234L1162 202L1154 202L1170 170L1186 202L1178 202L1194 234L1186 234L1204 265L1222 230L1212 230L1230 196L1220 196L1238 160L1256 196L1246 196L1264 230L1254 230L1272 264L1290 235L1282 235L1298 204L1290 204L1306 172L1322 204L1314 204L1330 235L1322 235L1340 266L1358 232L1348 232L1366 198L1356 198L1374 164L1392 198L1382 198L1400 232L1390 232L1410 262L1426 234L1418 234L1440 202V410H0Z"></path>
+          </g>
+          <g id="oh-trees-front">
+            <path d="M0 410V295L20 262L10 262L30 226L18 226L40 186L62 226L50 226L70 262L60 262L80 294L98 258L88 258L108 220L96 220L118 178L140 220L128 220L148 258L138 258L158 292L178 260L168 260L188 224L178 224L198 184L218 224L208 224L228 260L218 260L238 295L260 256L248 256L270 216L258 216L282 172L306 216L294 216L316 256L304 256L326 292L348 262L338 262L358 226L348 226L368 188L388 226L378 226L398 262L388 262L410 296L432 258L420 258L442 220L430 220L452 178L474 220L462 220L484 258L472 258L494 294L516 262L506 262L526 226L516 226L536 186L556 226L546 226L566 262L556 262L578 295L600 256L588 256L610 216L598 216L622 172L646 216L634 216L656 256L644 256L666 292L688 260L678 260L698 224L688 224L708 184L728 224L718 224L738 260L728 260L750 295L772 258L760 258L782 220L770 220L792 178L814 220L802 220L824 258L812 258L834 294L856 262L846 262L866 226L856 226L876 186L896 226L886 226L906 262L896 262L918 295L940 256L928 256L950 216L938 216L962 172L986 216L974 216L996 256L984 256L1006 292L1028 260L1018 260L1038 224L1028 224L1048 184L1068 224L1058 224L1078 260L1068 260L1090 295L1112 258L1100 258L1122 220L1110 220L1132 178L1154 220L1142 220L1164 258L1152 258L1174 294L1196 262L1186 262L1206 226L1196 226L1216 186L1236 226L1226 226L1246 262L1236 262L1258 295L1280 256L1268 256L1290 216L1278 216L1302 172L1326 216L1314 216L1336 256L1324 256L1346 292L1368 260L1358 260L1378 224L1368 224L1388 184L1408 224L1398 224L1418 260L1408 260L1440 288V410H0Z"></path>
+          </g>
+        </defs>
+
+        <!-- Atmospheric Sky Mist -->
+        <rect x="0" y="0" width="1440" height="410" fill="url(#oh-sky-mist)"></rect>
+
+        <!-- Distant Misty Pine Treeline -->
+        <use href="#oh-trees-mid" transform="translate(-40, -18)" fill="#9BC29F" opacity="0.6"></use>
+        <!-- Mid-Ground Green Pine Treeline -->
+        <use href="#oh-trees-mid" fill="#518F5E" opacity="0.72"></use>
+        <!-- Foreground Deep Forest Green Pine Treeline -->
+        <use href="#oh-trees-front" fill="#215B33" opacity="0.82"></use>
+        <!-- Soft Shoreline Mist -->
+        <rect x="0" y="340" width="1440" height="70" fill="url(#oh-shore-mist)"></rect>
+
+        <!-- Mirrored Lake Reflection (below horizon y=410) -->
+        <g clip-path="url(#oh-water-clip)">
+          <rect x="0" y="410" width="1440" height="190" fill="url(#oh-water-fade)"></rect>
+          <use href="#oh-trees-mid" transform="translate(0, 820) scale(1, -0.58)" fill="#518F5E" opacity="0.22"></use>
+          <use href="#oh-trees-front" transform="translate(0, 820) scale(1, -0.58)" fill="#215B33" opacity="0.28"></use>
+          <rect x="0" y="410" width="1440" height="190" fill="url(#oh-water-fade)" opacity="0.45"></rect>
+          <!-- Calm Horizon Waterline Highlight -->
+          <line x1="0" y1="410.5" x2="1440" y2="410.5" stroke="#F6FBF3" stroke-width="1.5" stroke-opacity="0.75"></line>
+        </g>
+      </svg>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+        <!-- Left Anchor Panel -->
+        <div class="lg:col-span-5 bg-light-primary-container text-light-on-primary p-gutter-xl flex flex-col justify-center gap-gutter-md">
+          <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-primary text-balance" data-i18n="sec2_title">
+            Η ανάκαμψη μέσα από το πρίσμα του One Health
+          </h2>
+          <p class="font-body text-body-lg text-light-on-primary/90 text-pretty" data-i18n="sec2_summary">
+            Δεν μπορούμε να προστατεύσουμε το δάσος, την άγρια ζωή και τους κατοίκους ξεχωριστά, καθώς η υγεία τους είναι ενιαία (OHHLEP, 2022). Στη Δαδιά, οι θερμότερες συνθήκες εντείνουν τις πυρκαγιές, η απώλεια βλάστησης πλήττει πρώτα είδη όπως οι χελώνες, και επιδεινώνεται όταν κόβονται τα καμένα δέντρα, ενώ ο καπνός απειλεί άμεσα τις τοπικές κοινότητες.
+          </p>
+        </div>
+
+        <!-- Right Stacked Evidence Rows -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md justify-between">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center flex-1">
+            <div class="sm:col-span-5 flex flex-col gap-gutter-xs">
+              <span class="font-display text-display-md text-light-primary tabular-nums whitespace-nowrap">30% → 60%</span>
+              <span class="font-title text-title-md text-light-primary" data-i18n="oh_m1">Επαναφορά ερπετών έως το 2036</span>
+            </div>
+            <div class="sm:col-span-7 flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface" data-i18n="oh_s1_t">Βιοποικιλότητα &amp; Φυσική Αναγέννηση</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-i18n="oh_s1_d">
+                Στόχος επαναφοράς των ειδών ερπετών έως το 2036, διατηρώντας όρθια τα καμένα δέντρα ώστε να μην επιβραδύνεται η αναγέννηση (Sagonas et al., 2026; Thorn et al., 2018).
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center flex-1">
+            <div class="sm:col-span-5 flex flex-col gap-gutter-xs">
+              <span class="font-display text-display-md text-light-secondary tabular-nums whitespace-nowrap">+18%</span>
+              <span class="font-title text-title-md text-light-secondary" data-i18n="oh_m2">Αύξηση καμένων εκτάσεων</span>
+            </div>
+            <div class="sm:col-span-7 flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface" data-i18n="oh_s2_t">Κλιματική Πίεση &amp; Μεγαπυρκαγιές</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-i18n="oh_s2_d">
+                Εκτιμώμενη αύξηση της καμένης έκτασης στην Ελλάδα τα τελευταία χρόνια εξαιτίας της κλιματικής αλλαγής και των θερμότερων καλοκαιριών (Jones et al., 2024).
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center flex-1">
+            <div class="sm:col-span-5 flex flex-col gap-gutter-xs">
+              <span class="font-display text-display-md text-light-error tabular-nums whitespace-nowrap">15–22%</span>
+              <span class="font-title text-title-md text-light-error" data-i18n="oh_m3">Θάνατοι από καπνό πυρκαγιών</span>
+            </div>
+            <div class="sm:col-span-7 flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-light-on-surface" data-i18n="oh_s3_t">Ανθρώπινη Υγεία &amp; Καπνός</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-i18n="oh_s3_d">
+                Ποσοστό θανάτων από μικροσωματίδια που αποδίδεται στον καπνό πυρκαγιών τα ευρωπαϊκά καλοκαίρια (Vasilakopoulou et al., 2023).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: The 5 Main Δράσεις — Interactive Bento Grid -->
+    <section id="solutions" class="scroll-mt-20 relative overflow-hidden py-section bg-light-surface">
+      <div aria-hidden="true" class="contour-bg pointer-events-none absolute inset-0 opacity-20 mix-blend-multiply"></div>
+      <div class="relative z-10 max-w-6xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-i18n="sec3_title">
+            Δράσεις (2027–2036)
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-i18n="sec3_desc">
+            Επιλέξτε μία από τις 5 ενότητες δράσεων για να δείτε αναλυτικά όλες τις υποενότητές της από το Σχέδιο Δράσης.
+          </p>
+        </div>
+
+        <!-- 5-Tile Pressable & Extendable Bento Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-gutter-md items-start">
+
+          <!-- Bento 1 -->
+          <article id="bento-1" data-default-span="md:col-span-3" class="bento-card md:col-span-3 border border-light-outline-variant bg-light-surface-container-lowest">
+            <button type="button" onclick="toggleBento(1)" id="bento-btn-1" aria-expanded="false" aria-controls="bento-body-1" class="w-full group relative h-44 sm:h-64 md:h-72 overflow-hidden bg-light-inverse-surface text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary block">
+              <img loading="lazy" decoding="async" src="img/bento-reptiles.jpg" srcset="img/bento-reptiles-800.jpg 800w, img/bento-reptiles.jpg 1200w" sizes="(min-width: 768px) 50vw, 100vw" alt="Ερπετά και καταφύγια στη Δαδιά" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+              <div class="absolute inset-0 bg-gradient-to-t from-light-inverse-surface/95 via-light-inverse-surface/40 to-transparent flex flex-col justify-end p-gutter-lg">
+                <div class="flex items-end justify-between gap-gutter-md">
+                  <h3 class="font-headline text-headline-md text-light-on-primary" data-i18n="b1_title">1. Επαναφορά Ερπετών &amp; Χελωνών</h3>
+                  <span id="bento-icon-1" class="material-symbols-outlined text-light-on-primary text-headline-md shrink-0" aria-hidden="true">add</span>
+                </div>
+              </div>
+            </button>
+            <div id="bento-body-1" class="hidden p-gutter-lg md:p-gutter-xl border-t border-light-outline-variant grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <h4 class="font-title text-title-lg text-light-on-surface" data-i18n="d11_t">1.1 Δόμηση καταφύγιων</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="d11_d">
+                  Τοποθέτηση 300 σωρών από πέτρες και κορμούς σε 10 λωρίδες, ξεκινώντας από τα άκαυτα κομμάτια του δάσους. Τα ερπετά χάθηκαν διότι έχασαν τα σημεία που κρύβονταν, συνεπώς τα παραπάνω θα λειτουργήσουν σαν «σκαλοπάτια» δίνοντας στα ερπετά που κινούνται αργά (Sagonas et al., 2026) την δυνατότητα σταδιακής επανένταξης στις καμένες περιοχές.
+                </p>
+              </div>
+              <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <h4 class="font-title text-title-lg text-light-on-surface" data-i18n="d12_t">1.2 Ενίσχυση χελωνών</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="d12_d">
+                  Μεταφορά Χελωνών από υγιείς πληθυσμούς γειτονικών περιοχών του Έβρου στις καμένες.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 2 -->
+          <article id="bento-2" data-default-span="md:col-span-3" class="bento-card md:col-span-3 border border-light-outline-variant bg-light-surface-container-lowest">
+            <button type="button" onclick="toggleBento(2)" id="bento-btn-2" aria-expanded="false" aria-controls="bento-body-2" class="w-full group relative h-44 sm:h-64 md:h-72 overflow-hidden bg-light-inverse-surface text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary block">
+              <img loading="lazy" decoding="async" src="img/bento-vulture.jpg" srcset="img/bento-vulture-800.jpg 800w, img/bento-vulture.jpg 1376w" sizes="(min-width: 768px) 50vw, 100vw" alt="Μαυρόγυπας και παλιά πευκοδάση" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+              <div class="absolute inset-0 bg-gradient-to-t from-light-inverse-surface/95 via-light-inverse-surface/40 to-transparent flex flex-col justify-end p-gutter-lg">
+                <div class="flex items-end justify-between gap-gutter-md">
+                  <h3 class="font-headline text-headline-md text-light-on-primary" data-i18n="b2_title">2. Μαυρόγυπας &amp; Παλιά Δάση</h3>
+                  <span id="bento-icon-2" class="material-symbols-outlined text-light-on-primary text-headline-md shrink-0" aria-hidden="true">add</span>
+                </div>
+              </div>
+            </button>
+            <div id="bento-body-2" class="hidden p-gutter-lg md:p-gutter-xl border-t border-light-outline-variant grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <h4 class="font-title text-title-lg text-light-on-surface" data-i18n="d21_t">2.1 Ταΐστρες και τεχνητές φωλιές</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="d21_d">
+                  Συνεχίζεται η τοποθέτηση ταϊστρών με τροφή από τοπικούς κτηνοτρόφους και προστίθενται επιπλέον τεχνητές φωλιές. Τα 2 αυτά μέτρα εφαρμόστηκαν μετά τη φωτιά και αποδεδειγμένα οδήγησαν σε αύξηση ρεκόρ στον αριθμό παρατηρούμενων ζευγαριών μαυρόγυπα.
+                </p>
+              </div>
+              <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <h4 class="font-title text-title-lg text-light-on-surface" data-i18n="d22_t">2.2 Προστασία των παλιών δασών που δεν κάηκαν</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="d22_d">
+                  Απαγόρευση υλοτομίας στα υπολειπόμενα πευκοδάση που δεν έχουν καεί. Εφαρμογή θεσμού ομάδας εντατικού ελέγχου και προστασίας από πιθανούς παράνομους υλοτόμους.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 3 -->
+          <article id="bento-3" data-default-span="md:col-span-2" class="bento-card md:col-span-2 border border-light-outline-variant bg-light-surface-container-lowest">
+            <button type="button" onclick="toggleBento(3)" id="bento-btn-3" aria-expanded="false" aria-controls="bento-body-3" class="w-full group relative h-44 sm:h-64 overflow-hidden bg-light-inverse-surface text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary block">
+              <img loading="lazy" decoding="async" src="img/bento-regeneration.jpg" srcset="img/bento-regeneration-800.jpg 800w, img/bento-regeneration.jpg 1200w" sizes="(min-width: 768px) 33vw, 100vw" alt="Αντιπυρική θωράκιση και αναγέννηση δάσους" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+              <div class="absolute inset-0 bg-gradient-to-t from-light-inverse-surface/95 via-light-inverse-surface/40 to-transparent flex flex-col justify-end p-gutter-lg">
+                <div class="flex items-end justify-between gap-gutter-md">
+                  <h3 class="font-headline text-title-lg text-light-on-primary" data-i18n="b3_title">3. Θωράκιση &amp; Αναγέννηση</h3>
+                  <span id="bento-icon-3" class="material-symbols-outlined text-light-on-primary text-title-lg shrink-0" aria-hidden="true">add</span>
+                </div>
+              </div>
+            </button>
+            <div id="bento-body-3" class="hidden p-gutter-lg md:p-gutter-xl border-t border-light-outline-variant grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+              <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <h4 class="font-title text-title-lg text-light-on-surface" data-i18n="d31_t">3.1 Βόσκηση γύρω από τα νέα δάση</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="d31_d">
+                  Επιδότηση τοπικών κτηνοτρόφων με κίνητρο να βόσκουν τα ζώα τους σε ζώνες γύρω από τα νεαρά πεύκα, έτσι ώστε τα ζώα να τρώνε τα ξερά χόρτα που μπορεί να τροφοδοτήσουν μια πιθανή φωτιά. Σύμφωνα με το WWF Ελλάς (2024) αυτό αποτελεί ένα αποτελεσματικό μέτρο πρόληψης.
+                </p>
+              </div>
+              <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <h4 class="font-title text-title-lg text-light-on-surface" data-i18n="d32_t">3.2 Κάμερες και ομάδα ανάλυσης φωτιάς</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="d32_d">
+                  Τοποθέτηση καμερών εντοπισμού φωτιάς αρχικού σταδίου, παράλληλα με δημιουργία ομάδας ανάλυσης και αξιολόγησης καιρού και επιπέδου κινδύνου. Το 2023 περίπου 12.000 εκτάρια κάηκαν, επειδή οι προγνώσεις αξιολογήθηκαν λάθος (WWF Ελλάς, 2024).
+                </p>
+              </div>
+              <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <h4 class="font-title text-title-lg text-light-on-surface" data-i18n="d33_t">3.3 Φυσική αναγέννηση και στοχευμένη φύτευση</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="d33_d">
+                  Δενδροφύτευση μόνο σε περιοχές όπου είχαν καεί έντονα, αφήνοντας τα υπάρχοντα καμένα δέντρα σε όρθια θέση. Η πεύκη αναγεννάται μόνη της όπου η φωτιά ήταν ήπια (ΕΠΒΘ, 2025). Αντιθέτως, η κοπή καμένων δέντρων μειώνει την αναγέννηση και τον αριθμό ειδών (Thorn et al., 2018).
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 4 -->
+          <article id="bento-4" data-default-span="md:col-span-2" class="bento-card md:col-span-2 border border-light-outline-variant bg-light-surface-container-lowest">
+            <button type="button" onclick="toggleBento(4)" id="bento-btn-4" aria-expanded="false" aria-controls="bento-body-4" class="w-full group relative h-44 sm:h-64 overflow-hidden bg-light-inverse-surface text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary block">
+              <img loading="lazy" decoding="async" src="img/bento-villages.jpg" srcset="img/bento-villages-800.jpg 800w, img/bento-villages.jpg 1200w" sizes="(min-width: 768px) 33vw, 100vw" alt="Προστασία κατοίκων στα χωριά της Δαδιάς" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+              <div class="absolute inset-0 bg-gradient-to-t from-light-inverse-surface/95 via-light-inverse-surface/40 to-transparent flex flex-col justify-end p-gutter-lg">
+                <div class="flex items-end justify-between gap-gutter-md">
+                  <h3 class="font-headline text-title-lg text-light-on-primary" data-i18n="b4_title">4. Προστασία Κατοίκων</h3>
+                  <span id="bento-icon-4" class="material-symbols-outlined text-light-on-primary text-title-lg shrink-0" aria-hidden="true">add</span>
+                </div>
+              </div>
+            </button>
+            <div id="bento-body-4" class="hidden p-gutter-lg md:p-gutter-xl border-t border-light-outline-variant grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <h4 class="font-title text-title-lg text-light-on-surface" data-i18n="d41_t">4.1 Αισθητήρες καπνού στα χωριά</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="d41_d">
+                  Προμήθευση κάθε χωριού με αισθητήρες μικρών σωματιδίων, όπου όταν το επίπεδο σωματιδίων στον αέρα καθίσταται επικίνδυνο, οι κάτοικοι ειδοποιούνται από το κινητό τους μέσω του προγράμματος πολιτικής προστασίας.
+                </p>
+              </div>
+              <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <h4 class="font-title text-title-lg text-light-on-surface" data-i18n="d42_t">4.2 Σχεδιασμός, εκπαίδευση και ενημέρωση πολιτών</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="d42_d">
+                  Σε κάθε γειτονικό χωριό δομείται σχέδιο 3 πυλώνων: δρόμος διαφυγής, σημείο συγκέντρωσης και ασφαλές καταφύγιο χωρίς βλάστηση γύρω του, με ορισμένο υπεύθυνο ειδοποίησης. Με διδάγματα από το Μάτι 2018 (Siam et al., 2024) και την Καλιφόρνια, ενισχύονται οι δρόμοι διαφυγής στα πρότυπα του προγράμματος «Ασφαλές Χωριό, Ασφαλείς Άνθρωποι» της Πορτογαλίας (ISIG, 2025).
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 5 -->
+          <article id="bento-5" data-default-span="md:col-span-2" class="bento-card md:col-span-2 border border-light-outline-variant bg-light-surface-container-lowest">
+            <button type="button" onclick="toggleBento(5)" id="bento-btn-5" aria-expanded="false" aria-controls="bento-body-5" class="w-full group relative h-44 sm:h-64 overflow-hidden bg-light-inverse-surface text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary block">
+              <img loading="lazy" decoding="async" src="img/bento-herders.jpg" srcset="img/bento-herders-800.jpg 800w, img/bento-herders.jpg 1200w" sizes="(min-width: 768px) 33vw, 100vw" alt="Στήριξη κτηνοτρόφων και ανακατασκευή στάβλων" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+              <div class="absolute inset-0 bg-gradient-to-t from-light-inverse-surface/95 via-light-inverse-surface/40 to-transparent flex flex-col justify-end p-gutter-lg">
+                <div class="flex items-end justify-between gap-gutter-md">
+                  <h3 class="font-headline text-title-lg text-light-on-primary" data-i18n="b5_title">5. Στήριξη Κτηνοτρόφων</h3>
+                  <span id="bento-icon-5" class="material-symbols-outlined text-light-on-primary text-title-lg shrink-0" aria-hidden="true">add</span>
+                </div>
+              </div>
+            </button>
+            <div id="bento-body-5" class="hidden p-gutter-lg md:p-gutter-xl border-t border-light-outline-variant grid grid-cols-1 gap-gutter-lg">
+              <div class="bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <h4 class="font-title text-title-lg text-light-on-surface" data-i18n="d51_t">5.1 Ανακατασκευή στάβλων</h4>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-i18n="d51_d">
+                  Επιδότηση κτηνοτρόφων ώστε να ανακατασκευάσουν τους στάβλους τους που καταστράφηκαν υπό τον όρο συμμετοχής των κτηνοτρόφων στις δράσεις 2.1 και 3.1 που προαναφέρθηκαν. Έτσι θα ξαναβρούν το εισόδημά τους που χάθηκε λόγω των καταστροφών και θα εξασφαλίζεται η βόσκηση και τροφή των μαυρόγυπων. Οι γύπες με τη σειρά τους πιθανώς να μειώσουν τη μετάδοση ασθενειών, αν και η απόδειξη είναι ακόμα έμμεση (van den Heever et al., 2021).
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3.5: Recovery Roadmap (2027–2036) -->
+    <section id="timeline" class="scroll-mt-20 py-section bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+
+        <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-i18n="tl_title">
+          Χρονοδιάγραμμα (2027–2036)
+        </h2>
+
+        <!-- 3-Phase Roadmap Line -->
+        <div class="relative pt-gutter-xs">
+          <!-- Desktop Horizontal Line -->
+          <div class="hidden md:block absolute top-3 left-0 right-0 h-0.5 bg-brand-forest" aria-hidden="true"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl md:gap-gutter-lg">
+
+            <div class="relative pl-gutter-lg md:pl-0 border-l-2 border-brand-forest md:border-l-0 flex flex-col gap-gutter-xs">
+              <span class="w-4 h-4 bg-brand-forest border-2 border-light-surface-container-low absolute -left-[9px] top-1 md:static shrink-0" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm font-bold text-light-primary tabular-nums pt-gutter-xs">2027</span>
+              <h3 class="font-headline text-title-lg font-bold text-light-on-surface" data-i18n="rm_1_t">Έτος προετοιμασίας</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-i18n="rm_1_d">
+                Συγκρότηση ομάδας, χαρτογράφηση φωτιάς και καταγραφή 29 θέσεων.
+              </p>
+            </div>
+
+            <div class="relative pl-gutter-lg md:pl-0 border-l-2 border-brand-forest md:border-l-0 flex flex-col gap-gutter-xs">
+              <span class="w-4 h-4 bg-brand-forest border-2 border-light-surface-container-low absolute -left-[9px] top-1 md:static shrink-0" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm font-bold text-light-primary tabular-nums pt-gutter-xs">2028–2031</span>
+              <h3 class="font-headline text-title-lg font-bold text-light-on-surface" data-i18n="rm_2_t">Πρόληψη, υποδομές &amp; φυτεύσεις</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-i18n="rm_2_d">
+                Πρώτα οι δράσεις πρόληψης (3.1 &amp; 3.2), έπειτα κατασκευές και δενδροφυτεύσεις.
+              </p>
+            </div>
+
+            <div class="relative pl-gutter-lg md:pl-0 border-l-2 border-brand-forest md:border-l-0 flex flex-col gap-gutter-xs">
+              <span class="w-4 h-4 bg-light-surface-container-lowest border-2 border-brand-forest absolute -left-[9px] top-1 md:static shrink-0" aria-hidden="true"></span>
+              <span class="font-mono text-mono-sm font-bold text-light-primary tabular-nums pt-gutter-xs">2032–2036</span>
+              <h3 class="font-headline text-title-lg font-bold text-light-on-surface" data-i18n="rm_3_t">Εντατική παρακολούθηση</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-i18n="rm_3_d">
+                Συνεχής παρακολούθηση αναγέννησης, ειδών και αντιπυρικής προστασίας.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 4: Promotional Video Container -->
+    <section id="video" class="scroll-mt-20 py-section bg-light-surface border-t border-light-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+
+        <div class="flex flex-col gap-gutter-sm max-w-3xl">
+          
+          <h2 class="font-headline text-display-md-mobile md:text-display-md text-light-on-surface text-balance" data-i18n="vid_title">
+            Από την καταστροφή στην αναγέννηση
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-i18n="vid_desc">
+            Ένα σύντομο βίντεο που αποτυπώνει την έκταση της πυρκαγιάς του 2023 και παρουσιάζει τις παρεμβάσεις αποκατάστασης για τα ερπετά, τα δάση και τις κοινότητες της Δαδιάς.
+          </p>
+        </div>
+
+        <!-- 16:9 video -->
+        <figure class="w-full flex flex-col gap-gutter-sm">
+          <div class="w-full rounded-lg overflow-hidden border border-light-outline-variant bg-light-inverse-surface">
+            <video id="plan-video" class="block w-full aspect-video bg-black" controls playsinline preload="metadata" poster="video/poster.jpg">
+              <source src="video/dadia_video_720.mp4" type="video/mp4" media="(max-width: 900px)">
+              <source src="video/dadia_video.mp4" type="video/mp4">
+              <a href="video/dadia_video.mp4" data-i18n="vid_fallback">Κατεβάστε το βίντεο</a>
+            </video>
+          </div>
+          <figcaption class="font-label text-label-sm text-light-on-surface-variant" data-i18n="vid_credits">
+            Πλάνα: Global News, Al Jazeera English, ΣΚΑΪ, Simon Kranz. Μουσική: Epic and Dramatic Trailer Music.
+          </figcaption>
+        </figure>
+
+        <!-- Two-Part Narrative Structure Context -->
+        
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-light-inverse-surface text-light-inverse-on-surface py-gutter-xl border-t border-light-outline-variant">
+    <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-light-surface-container-lowest flex items-center justify-center p-1 shrink-0">
+          <img src="img/logo_mark.svg" alt="Λογότυπο Δαδιά One Health" class="w-full h-full object-contain">
+        </span>
+        <span class="font-headline text-title-lg text-light-on-primary" data-i18n="foot_course">Βιοποικιλότητα και Κλιματική Αλλαγή, 5ο Εξάμηνο 2026</span>
+      </div>
+      <div class="flex flex-col md:flex-row justify-between items-start gap-gutter-lg md:pl-14">
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-inverse-primary" data-i18n="foot_team_label">Ομάδα</span>
+          <span class="font-body text-body-md text-light-inverse-on-surface" data-i18n="foot_member_1">Γεώργιος Μπαρμπέτας Μακρής (ΑΜ: 3029)</span>
+          <span class="font-body text-body-md text-light-inverse-on-surface" data-i18n="foot_member_2">Χρίστος Κοφτερός (ΑΜ: 3090)</span>
+        </div>
+        <div class="flex flex-col gap-1 md:text-right max-w-md">
+          <span class="font-label text-label-sm text-light-inverse-primary" data-i18n="foot_sources_title">Επιστημονικές Πηγές</span>
+          <span class="font-mono text-mono-sm text-light-inverse-on-surface">WWF Ελλάς (2024), ΟΦΥΠΕΚΑ, Sagonas et al. (2026), ΕΠΒΘ (2025), Vasilakopoulou et al. (2023), Thorn et al. (2018)</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      el: {
+        brand_title: 'Σχέδιο Δράσης μετά τη μεγαπυρκαγιά',
+        nav_fire: 'Η Πυρκαγιά',
+        nav_oh: 'One Health',
+        nav_solutions: 'Δράσεις',
+        nav_video: 'Βίντεο',
+        nav_visitors: 'Για Επισκέπτες',
+        nav_cta: 'Οι 5 Δράσεις',
+        hero_title: 'Μετά τη μεγαπυρκαγιά του 2023: Πώς αναγεννάται η Δαδιά',
+        hero_desc: 'Η μεγαλύτερη δασική πυρκαγιά στην ιστορία της Ευρωπαϊκής Ένωσης έκαψε το 58% του πάρκου. Με ένα δεκαετές σχέδιο δράσης (2027–2036) βασισμένο στην προσέγγιση One Health, προστατεύουμε τα σπάνια αρπακτικά, τα ερπετά και τις τοπικές κοινότητες του Έβρου.',
+        hero_cta_primary: 'Δείτε τις Δράσεις',
+        hero_cta_secondary: 'Τι χάθηκε το 2023',
+        unit_ha: 'εκτ.',
+        bm_title: '16 μέρες φωτιάς',
+        bm_desc: 'Κάθε κουκκίδα είναι περίπου 21 εκτάρια γης. Δείτε πώς η φωτιά απλώθηκε από τα χωριά βόρεια της Αλεξανδρούπολης μέχρι το δάσος της Δαδιάς.',
+        bm_day: 'Ημέρα',
+        bm_area: 'Καμένη έκταση',
+        bm_legend: 'Σοβαρότητα καύσης',
+        bm_low: 'Χαμηλή',
+        bm_modlow: 'Μέτρια προς χαμηλή',
+        bm_modhigh: 'Μέτρια προς υψηλή',
+        bm_high: 'Υψηλή',
+        bm_forest: 'Δάσος που δεν κάηκε',
+        bm_park: 'Όρια Εθνικού Πάρκου',
+        bm_replay: 'Ξανά από την αρχή',
+        bm_aria: 'Χάρτης με κουκκίδες της καμένης έκτασης στον Έβρο το 2023, χρωματισμένες ανάλογα με τη σοβαρότητα καύσης',
+        bm_note: 'Η σοβαρότητα καύσης κάθε κουκκίδας προέρχεται από δορυφορικό χάρτη της πυρκαγιάς. Η σειρά με την οποία ανάβουν οι κουκκίδες είναι ενδεικτική και δεν δείχνει την ακριβή πορεία της φωτιάς.',
+
+        stat_1: 'Καμένη έκταση σε 16 ημέρες, η μεγαλύτερη πυρκαγιά στην Ε.Ε.',
+        stat_2: 'Του Εθνικού Πάρκου Δαδιάς επλήγη από τη φωτιά',
+        stat_3: 'Ανθρώπινες απώλειες και εκτεταμένες ζημιές σε κτηνοτρόφους',
+        stat_4: 'Ευρωπαϊκά είδη ημερόβιων αρπακτικών εξαρτώνται από το πάρκο',
+        sec1_title: 'Ένα παγκόσμιο καταφύγιο αρπακτικών σε κρίσιμη καμπή',
+        sec1_p1: 'Η Δαδιά φιλοξενεί τη μεγαλύτερη αποικία μαυρόγυπα στα Βαλκάνια (WWF Ελλάς, 2024) και 29 είδη ερπετών που αποτελούν τη βάση της τροφικής αλυσίδας (ΟΦΥΠΕΚΑ). Μετά τη μεγαπυρκαγιά του 2023, τέσσερις αλληλένδετες πιέσεις απειλούν την ανάκαμψη.',
+        sec1_caption: 'Το μέτωπο της μεγαπυρκαγιάς του Αυγούστου 2023 καθώς εξαπλωνόταν στα πευκοδάση του Έβρου.',
+        sec1_forest_caption: 'Καμένο δάσος: τα παλιά πεύκα φωλεοποίησης και τα καταφύγια των ερπετών χάθηκαν στις ζώνες υψηλής έντασης.',
+        sec1_goat_caption: 'Επιχειρήσεις διάσωσης ζώων μέσα στον πυκνό καπνό, με κτηνοτρόφους και κατοίκους στην πρώτη γραμμή.',
+        sec1_aerial_caption: 'Αεροφωτογραφία των καμένων εκτάσεων: όπου η ένταση ήταν υψηλή, η φυσική αναγέννηση επιβραδύνεται (ΕΠΒΘ, 2025).',
+        p13_combined: '<strong class="font-bold text-light-on-secondary">Η απώλεια των ερπετών</strong> και <strong class="font-bold text-light-on-secondary">η απώλεια παλιών δασών, όπου φωλιάζουν οι γύπες</strong> συνδέονται άμεσα: μετά την καταστροφική φωτιά, μόνο το 30% των ειδών των ερπετών της περιοχής καταμετρήθηκε και οι χελώνες μειώθηκαν κατά 90% (Sagonas et al., 2026), ενώ οι μαυρόγυπες έχασαν ώριμα, παλιά πεύκα, καθιστώντας την προστασία των άκαυτων θυλάκων και τις τεχνητές φωλιές ζήτημα επιβίωσης της αποικίας.',
+        p2_title: 'Ο κίνδυνος να ξανακαεί η περιοχή',
+        p2_desc: 'Παρότι το δάσος αναγεννάται, ο ρυθμός αναγέννησης είναι σημαντικά χαμηλότερος σε σημεία όπου η ένταση της φωτιάς ήταν μεγαλύτερη (ΕΠΒΘ, 2025).',
+        p4_title: 'Οι απώλειες των κτηνοτρόφων και οι επιπτώσεις στην υγεία',
+        p4_desc: 'Κατεστραμμένοι στάβλοι, απώλεια εισοδήματος και επικίνδυνος καπνός μικροσωματιδίων απειλούν άμεσα τους κατοίκους των γύρω χωριών.',
+        sec2_title: 'Η ανάκαμψη μέσα από το πρίσμα του One Health',
+        sec2_summary: 'Δεν μπορούμε να προστατεύσουμε το δάσος, την άγρια ζωή και τους κατοίκους ξεχωριστά, καθώς η υγεία τους είναι ενιαία (OHHLEP, 2022). Στη Δαδιά, οι θερμότερες συνθήκες εντείνουν τις πυρκαγιές, η απώλεια βλάστησης πλήττει πρώτα είδη όπως οι χελώνες, και επιδεινώνεται όταν κόβονται τα καμένα δέντρα, ενώ ο καπνός απειλεί άμεσα τις τοπικές κοινότητες.',
+        oh_m1: 'Επαναφορά ερπετών έως το 2036',
+        oh_s1_t: 'Βιοποικιλότητα & Φυσική Αναγέννηση',
+        oh_s1_d: 'Στόχος επαναφοράς των ειδών ερπετών έως το 2036, διατηρώντας όρθια τα καμένα δέντρα ώστε να μην επιβραδύνεται η αναγέννηση (Sagonas et al., 2026; Thorn et al., 2018).',
+        oh_m2: 'Αύξηση καμένων εκτάσεων',
+        oh_s2_t: 'Κλιματική Πίεση & Μεγαπυρκαγιές',
+        oh_s2_d: 'Εκτιμώμενη αύξηση της καμένης έκτασης στην Ελλάδα τα τελευταία χρόνια εξαιτίας της κλιματικής αλλαγής και των θερμότερων καλοκαιριών (Jones et al., 2024).',
+        oh_m3: 'Θάνατοι από καπνό πυρκαγιών',
+        oh_s3_t: 'Ανθρώπινη Υγεία & Καπνός',
+        oh_s3_d: 'Ποσοστό θανάτων από μικροσωματίδια που αποδίδεται στον καπνό πυρκαγιών τα ευρωπαϊκά καλοκαίρια (Vasilakopoulou et al., 2023).',
+        sec3_title: 'Δράσεις (2027–2036)',
+        sec3_desc: 'Επιλέξτε μία από τις 5 ενότητες δράσεων για να δείτε αναλυτικά όλες τις υποενότητές της από το Σχέδιο Δράσης.',
+        b1_title: '1. Επαναφορά Ερπετών & Χελωνών',
+        b2_title: '2. Μαυρόγυπας & Παλιά Δάση',
+        b3_title: '3. Θωράκιση & Αναγέννηση',
+        b4_title: '4. Προστασία Κατοίκων',
+        b5_title: '5. Στήριξη Κτηνοτρόφων',
+        d11_t: '1.1 Δόμηση καταφύγιων',
+        d11_d: 'Τοποθέτηση 300 σωρών από πέτρες και κορμούς σε 10 λωρίδες, ξεκινώντας από τα άκαυτα κομμάτια του δάσους. Τα ερπετά χάθηκαν διότι έχασαν τα σημεία που κρύβονταν, συνεπώς τα παραπάνω θα λειτουργήσουν σαν «σκαλοπάτια» δίνοντας στα ερπετά που κινούνται αργά (Sagonas et al., 2026) την δυνατότητα σταδιακής επανένταξης στις καμένες περιοχές.',
+        d12_t: '1.2 Ενίσχυση χελωνών',
+        d12_d: 'Μεταφορά Χελωνών από υγιείς πληθυσμούς γειτονικών περιοχών του Έβρου στις καμένες.',
+        d21_t: '2.1 Ταΐστρες και τεχνητές φωλιές',
+        d21_d: 'Συνεχίζεται η τοποθέτηση ταϊστρών με τροφή από τοπικούς κτηνοτρόφους και προστίθενται επιπλέον τεχνητές φωλιές. Τα 2 αυτά μέτρα εφαρμόστηκαν μετά τη φωτιά και αποδεδειγμένα οδήγησαν σε αύξηση ρεκόρ στον αριθμό παρατηρούμενων ζευγαριών μαυρόγυπα.',
+        d22_t: '2.2 Προστασία των παλιών δασών που δεν κάηκαν',
+        d22_d: 'Απαγόρευση υλοτομίας στα υπολειπόμενα πευκοδάση που δεν έχουν καεί. Εφαρμογή θεσμού ομάδας εντατικού ελέγχου και προστασίας από πιθανούς παράνομους υλοτόμους.',
+        d31_t: '3.1 Βόσκηση γύρω από τα νέα δάση',
+        d31_d: 'Επιδότηση τοπικών κτηνοτρόφων με κίνητρο να βόσκουν τα ζώα τους σε ζώνες γύρω από τα νεαρά πεύκα, έτσι ώστε τα ζώα να τρώνε τα ξερά χόρτα που μπορεί να τροφοδοτήσουν μια πιθανή φωτιά. Σύμφωνα με το WWF Ελλάς (2024) αυτό αποτελεί ένα αποτελεσματικό μέτρο πρόληψης.',
+        d32_t: '3.2 Κάμερες και ομάδα ανάλυσης φωτιάς',
+        d32_d: 'Τοποθέτηση καμερών εντοπισμού φωτιάς αρχικού σταδίου, παράλληλα με δημιουργία ομάδας ανάλυσης και αξιολόγησης καιρού και επιπέδου κινδύνου. Το 2023 περίπου 12.000 εκτάρια κάηκαν, επειδή οι προγνώσεις αξιολογήθηκαν λάθος (WWF Ελλάς, 2024).',
+        d33_t: '3.3 Φυσική αναγέννηση και στοχευμένη φύτευση',
+        d33_d: 'Δενδροφύτευση μόνο σε περιοχές όπου είχαν καεί έντονα, αφήνοντας τα υπάρχοντα καμένα δέντρα σε όρθια θέση. Η πεύκη αναγεννάται μόνη της όπου η φωτιά ήταν ήπια (ΕΠΒΘ, 2025). Αντιθέτως, η κοπή καμένων δέντρων μειώνει την αναγέννηση και τον αριθμό ειδών (Thorn et al., 2018).',
+        d41_t: '4.1 Αισθητήρες καπνού στα χωριά',
+        d41_d: 'Προμήθευση κάθε χωριού με αισθητήρες μικρών σωματιδίων, όπου όταν το επίπεδο σωματιδίων στον αέρα καθίσταται επικίνδυνο, οι κάτοικοι ειδοποιούνται από το κινητό τους μέσω του προγράμματος πολιτικής προστασίας.',
+        d42_t: '4.2 Σχεδιασμός, εκπαίδευση και ενημέρωση πολιτών',
+        d42_d: 'Σε κάθε γειτονικό χωριό δομείται σχέδιο 3 πυλώνων: δρόμος διαφυγής, σημείο συγκέντρωσης και ασφαλές καταφύγιο χωρίς βλάστηση γύρω του, με ορισμένο υπεύθυνο ειδοποίησης. Με διδάγματα από το Μάτι 2018 (Siam et al., 2024) και την Καλιφόρνια, ενισχύονται οι δρόμοι διαφυγής στα πρότυπα του προγράμματος «Ασφαλές Χωριό, Ασφαλείς Άνθρωποι» της Πορτογαλίας (ISIG, 2025).',
+        d51_t: '5.1 Ανακατασκευή στάβλων',
+        d51_d: 'Επιδότηση κτηνοτρόφων ώστε να ανακατασκευάσουν τους στάβλους τους που καταστράφηκαν υπό τον όρο συμμετοχής των κτηνοτρόφων στις δράσεις 2.1 και 3.1 που προαναφέρθηκαν. Έτσι θα ξαναβρούν το εισόδημά τους που χάθηκε λόγω των καταστροφών και θα εξασφαλίζεται η βόσκηση και τροφή των μαυρόγυπων. Οι γύπες με τη σειρά τους πιθανώς να μειώσουν τη μετάδοση ασθενειών, αν και η απόδειξη είναι ακόμα έμμεση (van den Heever et al., 2021).',
+        tl_title: 'Χρονοδιάγραμμα (2027–2036)',
+        rm_1_t: 'Έτος προετοιμασίας',
+        rm_1_d: 'Συγκρότηση ομάδας, χαρτογράφηση φωτιάς και καταγραφή 29 θέσεων.',
+        rm_2_t: 'Πρόληψη, υποδομές & φυτεύσεις',
+        rm_2_d: 'Πρώτα οι δράσεις πρόληψης (3.1 & 3.2), έπειτα κατασκευές και δενδροφυτεύσεις.',
+        rm_3_t: 'Εντατική παρακολούθηση',
+        rm_3_d: 'Συνεχής παρακολούθηση αναγέννησης, ειδών και αντιπυρικής προστασίας.',
+        vid_eyebrow: 'ΒΙΝΤΕΟ ΠΑΡΟΥΣΙΑΣΗΣ (2023–2036)',
+        vid_title: 'Από την καταστροφή στην αναγέννηση',
+        vid_desc: 'Ένα σύντομο βίντεο που αποτυπώνει την έκταση της πυρκαγιάς του 2023 και παρουσιάζει τις παρεμβάσεις αποκατάστασης για τα ερπετά, τα δάση και τις κοινότητες της Δαδιάς.',
+        vid_fallback: 'Κατεβάστε το βίντεο',
+        vid_credits: 'Πλάνα: Global News, Al Jazeera English, ΣΚΑΪ, Simon Kranz. Μουσική: Epic and Dramatic Trailer Music.',
+        vid_p1_t: 'Η καταστροφή της πυρκαγιάς',
+        vid_p1_d: 'Πλάνα από το μέτωπο του Αυγούστου 2023, τα καμένα πευκοδάση φωλεοποίησης και τις απώλειες σε βιοποικιλότητα και υποδομές.',
+        vid_p2_t: 'Όσα θα αποκατασταθούν',
+        vid_p2_d: 'Οπτικοποίηση των δράσεων πεδίου: καταφύγια ερπετών, τεχνητές φωλιές μαυρόγυπα, κάμερες πρόληψης, αναδασώσεις και νέοι στάβλοι.',
+        sec4_title: 'Πώς συμβάλλετε στην προστασία της Δαδιάς',
+        sec4_intro: 'Η ανάκαμψη του Εθνικού Πάρκου δεν αφορά μόνο τους επιστήμονες και τους φορείς. Κάθε επισκέπτης και πολίτης μπορεί να προστατεύσει τη φύση και τους ανθρώπους του Έβρου στην πράξη.',
+        v1_t: 'Σεβασμός στα μονοπάτια και τις ζώνες αναγέννησης',
+        v1_d: 'Παραμείνετε στα σηματοδοτημένα μονοπάτια, μακριά από τις ζώνες φωλεοποίησης των γυπών και τα νεαρά πεύκα που αναγεννώνται.',
+        v2_t: 'Επαγρύπνηση και μηδενικός κίνδυνος φωτιάς',
+        v2_d: 'Αποφύγετε κάθε χρήση φωτιάς στην ύπαιθρο, μην αφήνετε απορρίμματα και καλέστε άμεσα το 199 ή το 112 αν παρατηρήσετε καπνό.',
+        v3_t: 'Στήριξη της τοπικής κτηνοτροφίας',
+        v3_d: 'Επιλέγοντας τοπικά προϊόντα του Έβρου στηρίζετε τους κτηνοτρόφους που αποτρέπουν τις πυρκαγιές μέσω βόσκησης και τροφοδοτούν τους μαυρόγυπες.',
+        foot_course: 'Βιοποικιλότητα και Κλιματική Αλλαγή, 5ο Εξάμηνο 2026',
+        foot_team_label: 'Ομάδα',
+        foot_member_1: 'Γεώργιος Μπαρμπέτας Μακρής (ΑΜ: 3029)',
+        foot_member_2: 'Χρίστος Κοφτερός (ΑΜ: 3090)',
+        foot_sources_title: 'Επιστημονικές Πηγές'
+      },
+      en: {
+        brand_title: 'Action Plan After the Megafire',
+        nav_fire: 'The Wildfire',
+        nav_oh: 'One Health',
+        nav_solutions: 'Actions',
+        nav_video: 'Video',
+        nav_visitors: 'For Visitors',
+        nav_cta: '5 Actions',
+        hero_title: 'After the 2023 Megafire: How Dadia Recovers',
+        hero_desc: 'The largest wildfire ever recorded in the European Union burned 58% of the park. Through a ten-year One Health action plan (2027–2036), we protect rare raptors, reptiles, and the local communities of Evros.',
+        hero_cta_primary: 'View the Actions',
+        hero_cta_secondary: 'What Was Lost in 2023',
+        unit_ha: 'ha',
+        bm_title: '16 days of fire',
+        bm_desc: 'Each dot is about 21 hectares of land. Watch the fire spread from the villages north of Alexandroupoli all the way into the Dadia forest.',
+        bm_day: 'Day',
+        bm_area: 'Burned area',
+        bm_legend: 'Burn severity',
+        bm_low: 'Low',
+        bm_modlow: 'Moderate to low',
+        bm_modhigh: 'Moderate to high',
+        bm_high: 'High',
+        bm_forest: 'Unburned forest',
+        bm_park: 'National Park boundary',
+        bm_replay: 'Play again',
+        bm_aria: 'Dot map of the area burned in Evros in 2023, coloured by burn severity',
+        bm_note: 'The burn severity of each dot comes from a satellite map of the fire. The order in which the dots light up is illustrative and does not show the exact path of the fire.',
+
+        stat_1: 'Burned over 16 days, the largest wildfire recorded in the EU',
+        stat_2: 'Of Dadia National Park was impacted by the fire',
+        stat_3: 'Human lives lost alongside severe livestock damages',
+        stat_4: 'European diurnal raptor species depend on the park',
+        sec1_title: 'A European raptor sanctuary at a critical turning point',
+        sec1_p1: 'Dadia hosts the largest Black Vulture colony in the Balkans (WWF Greece, 2024) and 29 reptile species forming the base of its food web (NECCA). After 2023, four interconnected pressures threaten recovery.',
+        sec1_caption: 'The August 2023 megafire front advancing across the pine forests of Evros.',
+        sec1_forest_caption: 'Burned forest: mature nesting pines and reptile shelters were lost in high-severity fire zones.',
+        sec1_goat_caption: 'Animal rescue operations in dense smoke, with local herders and residents on the front lines.',
+        sec1_aerial_caption: 'Aerial view of burned ridges: where fire severity was high, natural regeneration slows down (EPBT, 2025).',
+        p13_combined: '<strong class="font-bold text-light-on-secondary">The loss of reptiles</strong> and <strong class="font-bold text-light-on-secondary">the loss of old-growth forests where vultures nest</strong> are directly linked: after the devastating fire, only 30% of reptile species were recorded and tortoises declined by 90% (Sagonas et al., 2026), while Black Vultures lost mature old pines, making the protection of unburned forest pockets and artificial nests vital for colony survival.',
+        p2_title: 'Risk of the area re-burning',
+        p2_desc: 'Although the forest is regenerating, the regeneration rate is significantly lower where fire intensity was highest (EPBT, 2025).',
+        p4_title: 'Livestock losses & resident health impacts',
+        p4_desc: 'Destroyed barns, lost rural income, and hazardous fine-particulate smoke directly threaten surrounding villages.',
+        sec2_title: 'Why we tackle recovery through a One Health lens',
+        sec2_summary: 'Forests, wildlife, and local communities cannot recover in isolation, as their health is deeply connected (OHHLEP, 2022). In Dadia, climate-driven wildfires hit slow-moving species like tortoises first, and worsen when burned trees are logged, while smoke directly threatens residents’ health.',
+        oh_m1: 'Reptile recovery by 2036',
+        oh_s1_t: 'Biodiversity & Natural Regeneration',
+        oh_s1_d: 'Target to restore reptile species richness by 2036 while leaving burned trees standing so regeneration is not slowed (Sagonas et al., 2026; Thorn et al., 2018).',
+        oh_m2: 'Increase in burned area',
+        oh_s2_t: 'Climate Pressure & Megafires',
+        oh_s2_d: 'Estimated increase in burned area across Greece in recent years driven by climate change and hotter summers (Jones et al., 2024).',
+        oh_m3: 'Wildfire smoke mortality',
+        oh_s3_t: 'Human Health & Wildfire Smoke',
+        oh_s3_d: 'Share of fine-particulate deaths attributed to wildfire smoke during European summers (Vasilakopoulou et al., 2023).',
+        sec3_title: 'Actions (2027–2036)',
+        sec3_desc: 'Select any of the 5 main action groups below to inspect all subsections from the Action Plan.',
+        b1_title: '1. Reptile & Tortoise Recovery',
+        b2_title: '2. Black Vulture & Old-Growth Forests',
+        b3_title: '3. Fire Prevention & Regeneration',
+        b4_title: '4. Resident & Village Protection',
+        b5_title: '5. Supporting Local Herders',
+        d11_t: '1.1 Building shelters',
+        d11_d: 'Placing 300 stone and log piles in 10 strips starting from unburned forest edges. Reptiles were lost because they lost hiding spots; these piles act as stepping stones for slow-moving reptiles (Sagonas et al., 2026) to gradually recolonize burned areas.',
+        d12_t: '1.2 Tortoise reinforcement',
+        d12_d: 'Translocating tortoises from healthy neighboring populations in Evros into the burned zones.',
+        d21_t: '2.1 Feeding stations & artificial nests',
+        d21_d: 'Continuing feeding stations supplied by local herders and adding artificial nests, two measures applied post-fire that drove a record increase in observed Black Vulture breeding pairs.',
+        d22_t: '2.2 Protecting unburned old-growth forests',
+        d22_d: 'Banning logging in the remaining unburned pine stands and establishing an intensive monitoring team against illegal logging.',
+        d31_t: '3.1 Grazing around young forests',
+        d31_d: 'Subsidizing local herders to graze livestock in zones around young pines so animals clear dry grass that could fuel a wildfire. According to WWF Greece (2024), this is an effective prevention measure.',
+        d32_t: '3.2 Detection cameras & fire analysis team',
+        d32_d: 'Installing early-stage fire detection cameras alongside a weather and risk assessment team. In 2023, roughly 12,000 ha burned because forecasts were misjudged (WWF Greece, 2024).',
+        d33_t: '3.3 Natural regeneration & targeted planting',
+        d33_d: 'Replanting only in severely burned areas while leaving standing burned trees intact. Pine regenerates naturally where fire was mild (EPBT, 2025), whereas logging burned trees reduces regeneration and species richness (Thorn et al., 2018).',
+        d41_t: '4.1 Village smoke sensors',
+        d41_d: 'Equipping every village with fine-particulate sensors so residents receive mobile civil-protection alerts whenever air quality becomes hazardous.',
+        d42_t: '4.2 Evacuation planning & citizen training',
+        d42_d: 'Building a 3-pillar plan per village (escape route, assembly point, cleared safe shelter) with a designated local warden. Drawing on lessons from Mati 2018 (Siam et al., 2024) and California, escape routes are reinforced following Portugal’s Safe Village program (ISIG, 2025).',
+        d51_t: '5.1 Barn reconstruction',
+        d51_d: 'Subsidizing herders to rebuild destroyed barns on condition of participating in actions 2.1 and 3.1, restoring rural income while securing grazing and vulture food. Vultures in turn may reduce disease transmission (van den Heever et al., 2021).',
+        tl_title: 'Roadmap (2027–2036)',
+        rm_1_t: 'Preparation year',
+        rm_1_d: 'Team setup, fire severity mapping, and 29 baseline sites.',
+        rm_2_t: 'Prevention, builds & planting',
+        rm_2_d: 'Prevention first (3.1 & 3.2), followed by infrastructure and replanting.',
+        rm_3_t: 'Intensive monitoring',
+        rm_3_d: 'Ongoing tracking of regeneration, wildlife, and fire readiness.',
+        vid_eyebrow: 'CAMPAIGN FILM (2023–2036)',
+        vid_title: 'From Destruction to Recovery',
+        vid_desc: 'A short film capturing the scale of the 2023 wildfire and showcasing the field interventions restoring Dadia’s reptiles, forests, and local communities.',
+        vid_fallback: 'Download the video',
+        vid_credits: 'Footage: Global News, Al Jazeera English, SKAI, Simon Kranz. Music: Epic and Dramatic Trailer Music. The video is in Greek.',
+        vid_p1_t: 'The wildfire devastation',
+        vid_p1_d: 'Footage from the August 2023 fire front, burned nesting pine stands, and losses across biodiversity and rural infrastructure.',
+        vid_p2_t: 'What will be restored',
+        vid_p2_d: 'Field interventions in action: reptile shelters, Black Vulture artificial nests, detection cameras, targeted replanting, and rebuilt barns.',
+        sec4_title: 'How you can help protect Dadia',
+        sec4_intro: 'The National Park’s recovery is not only up to scientists and agencies. Every visitor and citizen can help protect the nature and communities of Evros.',
+        v1_t: 'Respect trails and regeneration zones',
+        v1_d: 'Stay on marked trails, away from vulture nesting zones and young regenerating pine stands.',
+        v2_t: 'Vigilance and zero fire risk',
+        v2_d: 'Avoid any open fire outdoors, leave no litter, and call 199 or 112 immediately if you spot smoke.',
+        v3_t: 'Support local livestock producers',
+        v3_d: 'Choosing local Evros products supports herders who prevent wildfires through grazing and sustain Black Vulture feeding stations.',
+        foot_course: 'Biodiversity and Climate Change, 5th Semester 2026',
+        foot_team_label: 'Team',
+        foot_member_1: 'Georgios Barmpetas Makris (ID: 3029)',
+        foot_member_2: 'Christos Kofteros (ID: 3090)',
+        foot_sources_title: 'Scientific Sources'
+      }
+    };
+
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('dadia-lang', lang); } catch (e) {}
+      document.title = lang === 'en' ? 'Dadia 2027 to 2036: One Health Action Plan' : 'Δαδιά 2027 έως 2036: Σχέδιο Δράσης One Health';
+      const dict = translations[lang] || translations.el;
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-aria');
+        if (dict[key]) el.setAttribute('aria-label', dict[key]);
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      const elBtn = document.getElementById('lang-el');
+      const enBtn = document.getElementById('lang-en');
+      if (lang === 'el') {
+        elBtn.className = 'inline-flex items-center min-h-11 px-2.5 lg:min-h-0 lg:px-0 font-bold underline underline-offset-4 text-light-on-primary transition-opacity duration-state-change ease-state-change';
+        elBtn.setAttribute('aria-pressed', 'true');
+        enBtn.className = 'inline-flex items-center min-h-11 px-2.5 lg:min-h-0 lg:px-0 opacity-80 hover:opacity-100 text-light-on-primary transition-opacity duration-state-change ease-state-change';
+        enBtn.setAttribute('aria-pressed', 'false');
+      } else {
+        enBtn.className = 'inline-flex items-center min-h-11 px-2.5 lg:min-h-0 lg:px-0 font-bold underline underline-offset-4 text-light-on-primary transition-opacity duration-state-change ease-state-change';
+        enBtn.setAttribute('aria-pressed', 'true');
+        elBtn.className = 'inline-flex items-center min-h-11 px-2.5 lg:min-h-0 lg:px-0 opacity-80 hover:opacity-100 text-light-on-primary transition-opacity duration-state-change ease-state-change';
+        elBtn.setAttribute('aria-pressed', 'false');
+      }
+    }
+
+    function toggleBento(index) {
+      const targetCard = document.getElementById('bento-' + index);
+      const targetBody = document.getElementById('bento-body-' + index);
+      const isCurrentlyOpen = !targetBody.classList.contains('hidden');
+
+      for (let i = 1; i <= 5; i++) {
+        const card = document.getElementById('bento-' + i);
+        const btn = document.getElementById('bento-btn-' + i);
+        const body = document.getElementById('bento-body-' + i);
+        const icon = document.getElementById('bento-icon-' + i);
+        const defaultSpan = card.getAttribute('data-default-span');
+
+        const shouldOpen = (i === index) && !isCurrentlyOpen;
+        btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+        icon.textContent = shouldOpen ? 'close' : 'add';
+
+        if (shouldOpen) {
+          card.classList.remove(defaultSpan, 'border', 'border-light-outline-variant');
+          card.classList.add('md:col-span-6', 'border-2', 'border-light-primary');
+          body.classList.remove('hidden');
+        } else {
+          card.classList.remove('md:col-span-6', 'border-2', 'border-light-primary');
+          card.classList.add(defaultSpan, 'border', 'border-light-outline-variant');
+          body.classList.add('hidden');
+        }
+      }
+    }
+
+    function toggleMenu(force) {
+      const nav = document.getElementById('mobile-nav');
+      const btn = document.getElementById('menu-btn');
+      const open = typeof force === 'boolean' ? force : nav.classList.contains('hidden');
+      nav.classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.getElementById('menu-icon').textContent = open ? 'close' : 'menu';
+    }
+
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth >= 1024) toggleMenu(false); });
+
+    (function restoreLanguage() {
+      let saved = null;
+      try { saved = localStorage.getItem('dadia-lang'); } catch (e) {}
+      if (saved === 'en') setLanguage('en');
+    })();
+  </script>
+
+  <script src="js/burnmap-data.js"></script>
+  <script src="js/burnmap.js"></script>
+</body></html>
